@@ -7,6 +7,13 @@ Reported from play in the headset:
 - **Inventory (X):** the screen mentions swapping with the right mouse button, which does not work.
 - **Binoculars:** when selected they sit to the left instead of in the middle; in use they appear in the middle of the body, and zooming leaves visual artifacts.
 
+Standalone Quest (an idea for later, none of this has been tried):
+
+- The game is a 32-bit Windows program without source code, so it needs an x86 and Windows layer on the headset, or a port.
+- First idea: run the PC game with this DLL in WinlatorXR, whose XrAPI takes side-by-side pictures and sends tracking over UDP. That needs a second version of the headset part in `src/xr.h` and of the controller reading in `src/hands.h`.
+- Second idea: start from the Xbox version of the game with a recompiler. This DLL could then not be used as it is.
+- Open question for both: whether a Quest is fast enough to draw every scene twice.
+
 Known gaps:
 
 - Scope zoom has no effect in the headset.

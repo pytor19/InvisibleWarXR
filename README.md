@@ -6,7 +6,16 @@ It is an early version, tested on one PC with a Quest 3 through SteamVR. There a
 You need your own copy of the game. **Only the GOG version works**, because the mod uses fixed addresses inside its `DX2Main.exe`.
 No game files are included here.
 
+## Platforms
+
+| Platform | State |
+| --- | --- |
+| PCVR (Windows, OpenXR) | Works, early version |
+| Standalone Quest | Possible later; nothing built yet, see [TODO](TODO.md) |
+
 ## Build and install
+
+These steps are for PCVR.
 
 You need Windows, Visual Studio 2022 with the C++ desktop tools, SteamVR and the DirectX 9 runtime (`d3dx9_43.dll`, 32-bit).
 
@@ -54,6 +63,10 @@ It also hooks a few functions of the running game for the camera, aiming, input 
 | `panel.h`, `pointer.h` | Menus, text and pointer in the room |
 | `hands.h`, `arms.h` | Controls, windows, wheels; arms and held items |
 | `focus.h`, `diag.h` | Window focus; logging |
+
+Everything that talks to the headset is in `xr.h` (`xrPrepare`, `xrStart`, `xrNextFrame`, `xrSubmitFrame`) and in the controller
+reading in `hands.h` (`startControls`, `readControls`). Another platform can replace those parts and share the rest. Code for one
+platform only should stay behind these calls; files that only a Quest version needs belong in their own `quest` folder.
 
 For testing without a headset, set `Fake=1` (still) or `Fake=2` (moving head) under `[Headset]` in `iwstereo.ini`.
 
