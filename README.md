@@ -13,21 +13,72 @@ No game files are included here.
 | PCVR (Windows, OpenXR) | Works, early version |
 | Standalone Quest | Possible later; nothing built yet, see [TODO](TODO.md) |
 
-## Build and install
+## Setup (PCVR)
 
-These steps are for PCVR.
+There is no ready-made download, so you build the mod yourself. It takes a few commands and changes nothing in your original game.
 
-You need Windows, Visual Studio 2022 with the C++ desktop tools, SteamVR and the DirectX 9 runtime (`d3dx9_43.dll`, 32-bit).
+### 1. What you need
+
+- Windows 10 or 11, and a VR headset that works with SteamVR
+- The **GOG version** of *Deus Ex: Invisible War*, installed. The Steam version does not work.
+- [SteamVR](https://store.steampowered.com/app/250820/SteamVR/), set as the OpenXR runtime (SteamVR settings, OpenXR). Other runtimes have not been tried.
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) or its Build Tools, with the **Desktop development with C++** workload
+- The [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109), for `d3dx9_43.dll`. Many games install it already; check for `C:\Windows\SysWOW64\d3dx9_43.dll`.
+- About 3 GB of free space for a second copy of the game
+
+### 2. Get the source
+
+With [Git](https://git-scm.com/):
 
 ```powershell
-.\fetch-deps.ps1
-.\build.cmd
-.\install.ps1 -Game 'C:\Program Files\GOG Galaxy\Games\Deus Ex - Invisible War' -Target 'D:\Games\InvisibleWarXR'
+git clone https://github.com/pytor19/InvisibleWarXR.git
+cd InvisibleWarXR
 ```
 
-`install.ps1` makes a separate copy of the game and never changes the original. Start SteamVR, then `Play in VR.cmd` in the copy.
-Saved games are shared with the original, because the game keeps them in Documents.
+Or choose **Code > Download ZIP** on GitHub, extract it, and open PowerShell in the extracted folder.
 
+### 3. Build
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\fetch-deps.ps1
+.\build.cmd
+```
+
+The first command downloads the OpenXR loader and headers from nuget.org and checks them. The second should end with `Built out\d3d8.dll`.
+
+### 4. Install
+
+Give the folder of your GOG game and a new folder for the VR copy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Game 'C:\Program Files\GOG Galaxy\Games\Deus Ex - Invisible War' -Target 'C:\Games\InvisibleWarXR'
+```
+
+This copies the game and adds the mod to the copy only.
+
+### 5. Play
+
+1. Connect the headset and start SteamVR.
+2. Run `Play in VR.cmd` in the VR copy.
+3. Press F9 to recentre the view if needed.
+
+The VR copy shares its **saved games** and settings with the original, because the game keeps them in
+`Documents\Deus Ex - Invisible War`. Back that folder up first if your saves matter to you.
+
+### Update or remove
+
+To update, run `git pull`, delete the `out` folder, then repeat steps 3 and 4 with the same folders. Your `iwstereo.ini` is kept.
+To remove the mod, delete the VR copy. Your saved games stay in Documents.
+
+### If something goes wrong
+
+| Problem | Try |
+| --- | --- |
+| `Visual Studio with the C++ tools was not found` | Add the C++ workload in the Visual Studio Installer |
+| `This is not the GOG version of DX2Main.exe` | Use an unmodified GOG install as `-Game` |
+| `Failed to load d3dx9_43.dll` | Install the DirectX End-User Runtimes from step 1 |
+| The game runs but the headset shows nothing | Start SteamVR before the game, and check that it is the OpenXR runtime |
+| Anything else | Look in `System\iwstereo.log` in the VR copy |
 ## Controls
 
 | Control | In the game | In menus and conversations |
