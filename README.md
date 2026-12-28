@@ -58,15 +58,16 @@ It also hooks a few functions of the running game for the camera, aiming, input 
 | File in `src` | What it does |
 | --- | --- |
 | `d3d8proxy.cpp` | Device hooks and drawing for both eyes |
-| `xr.h` | OpenXR session, picture and controllers |
+| `pcvr/xr.h` | The headset on a PC: OpenXR session and picture |
 | `camera.h`, `head.h` | Camera hook and head pose |
 | `panel.h`, `pointer.h` | Menus, text and pointer in the room |
 | `hands.h`, `arms.h` | Controls, windows, wheels; arms and held items |
 | `focus.h`, `diag.h` | Window focus; logging |
 
-Everything that talks to the headset is in `xr.h` (`xrPrepare`, `xrStart`, `xrNextFrame`, `xrSubmitFrame`) and in the controller
-reading in `hands.h` (`startControls`, `readControls`). Another platform can replace those parts and share the rest. Code for one
-platform only should stay behind these calls; files that only a Quest version needs belong in their own `quest` folder.
+The layout follows Team Beef's [JKXR](https://github.com/Team-Beef-Studios/JKXR), which serves Quest, Pico and PC from one repository:
+shared VR code in `src`, and one folder for each platform with its own version of the same calls. Here that is `src/pcvr`, with
+`xrPrepare`, `xrStart`, `xrNextFrame` and `xrSubmitFrame`; a Quest version would get `src/quest`. The controller reading in `hands.h`
+(`startControls`, `readControls`) still uses OpenXR directly and would have to be split the same way.
 
 For testing without a headset, set `Fake=1` (still) or `Fake=2` (moving head) under `[Headset]` in `iwstereo.ini`.
 

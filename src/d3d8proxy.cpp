@@ -93,7 +93,7 @@ static void logf(const char* f, ...) {
 }
 
 #include "d3d8to9/d3dx9.hpp"
-#include "xr.h"
+#include "pcvr/xr.h"
 #include "head.h"
 #include "panel.h"
 #include "pointer.h"
