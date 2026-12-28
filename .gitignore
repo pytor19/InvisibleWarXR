@@ -1,0 +1,5 @@
+external/
+out/
+*.log
+*.bmp
+*.csv
