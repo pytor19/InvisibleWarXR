@@ -122,6 +122,17 @@ shared VR code in `src`, and one folder for each platform with its own version o
 
 For testing without a headset, set `Fake=1` (still) or `Fake=2` (moving head) under `[Headset]` in `iwstereo.ini`.
 
+## Future: a mod built from source
+
+[Project Apostle](https://github.com/msuts/project-apostle) by msuts is an independent project that rebuilds the source code of the PC
+version of *Invisible War*, so that it compiles to the same bytes as the original. It is the intended source for a future VR mod: with
+the game's own code, VR could be built into the game instead of hooked into the finished program, and a standalone Quest version would
+be more realistic.
+
+That is a hope for later, not a plan with a date. The rebuild is not finished (38.8% of the game's own code matched on 23 December 2026),
+and its source is private: the public repository holds progress figures and documents, no game code. InvisibleWarXR uses nothing from
+it and is not affiliated with it.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). d3d8to9 has its own licence in `src/d3d8to9/LICENSE.md`. The OpenXR loader and headers are downloaded from
